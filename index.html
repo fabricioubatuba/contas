@@ -69,6 +69,43 @@
             font-weight: 600;
             color: var(--dark-color);
         }
+
+.select-col {
+    width: 36px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.select-col input[type="checkbox"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.bulk-actions-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.bulk-actions-bar.visible {
+    display: flex;
+}
+
+.bulk-actions-bar .btn {
+    padding: 2px 10px;
+    font-size: 0.8rem;
+}
+
+tr.selected-row {
+    background-color: #fff3cd !important;
+}
         
         .login-container {
             max-width: 400px;
@@ -346,7 +383,7 @@
                                     <div class="col-md-3">
                                         <div class="mb-3">
                                             <label for="fixed-name" class="form-label">Nome do Gasto</label>
-                                            <input type="text" class="form-control" id="fixed-name" required>
+                                            <input type="text" class="form-control" id="fixed-name" list="fixed-names-list" required>
                                         </div>
                                     </div>
                                     <div class="col-md-2">
@@ -404,10 +441,22 @@
                             </button>
                         </div>
                         <div class="card-body">
+<div class="bulk-actions-bar" id="bulk-bar-fixed">
+    <span><strong id="bulk-count-fixed">0</strong> selecionado(s)</span>
+    <button type="button" class="btn btn-sm btn-danger" onclick="bulkDelete('fixed')">
+        <i class="fas fa-trash me-1"></i>Excluir selecionados
+    </button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearBulkSelection('fixed')">
+        Limpar seleção
+    </button>
+</div>
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
-                                        <tr>
+<tr>
+    <th class="select-col">
+        <input type="checkbox" id="select-all-fixed" title="Selecionar todos os finalizados" onchange="toggleSelectAll('fixed')">
+    </th>
                                             <th>Nome</th>
                                             <th>Valor (R$)</th>
                                             <th>Vencimento</th>
@@ -444,7 +493,7 @@
                                     <div class="col-md-3">
                                         <div class="mb-3">
                                             <label for="sicredi-name" class="form-label">Nome do Gasto</label>
-                                            <input type="text" class="form-control" id="sicredi-name" required>
+                                            <input type="text" class="form-control" id="sicredi-name" list="sicredi-names-list" required>
                                         </div>
                                     </div>
                                     <div class="col-md-2">
@@ -463,7 +512,7 @@
                                     <div class="col-md-2">
                                         <div class="mb-3">
                                             <label for="sicredi-closing-day" class="form-label">Dia do Fechamento</label>
-                                            <input type="number" class="form-control" id="sicredi-closing-day" min="1" max="31" required>
+                                            <input type="number" class="form-control" id="sicredi-closing-day" min="1" max="31" value="10" required>
                                         </div>
                                     </div>
                                 </div>
@@ -490,11 +539,23 @@
                             </button>
                         </div>
                         <div class="card-body">
+<div class="bulk-actions-bar" id="bulk-bar-sicredi">
+    <span><strong id="bulk-count-sicredi">0</strong> selecionado(s)</span>
+    <button type="button" class="btn btn-sm btn-danger" onclick="bulkDelete('sicredi')">
+        <i class="fas fa-trash me-1"></i>Excluir selecionados
+    </button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearBulkSelection('sicredi')">
+        Limpar seleção
+    </button>
+</div>
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
-                                        <tr>
-                                            <th>Data da Compra</th>
+<tr>
+    <th class="select-col">
+        <input type="checkbox" id="select-all-sicredi" title="Selecionar todos os finalizados" onchange="toggleSelectAll('sicredi')">
+    </th>
+    <th>Data da Compra</th>
                                             <th>Nome</th>
                                             <th>Valor Parcela (R$)</th>
                                             <th>Parcelas</th>
@@ -530,7 +591,7 @@
                                     <div class="col-md-3">
                                         <div class="mb-3">
                                             <label for="porto-name" class="form-label">Nome do Gasto</label>
-                                            <input type="text" class="form-control" id="porto-name" required>
+                                            <input type="text" class="form-control" id="porto-name" list="porto-names-list" required>
                                         </div>
                                     </div>
                                     <div class="col-md-2">
@@ -549,7 +610,7 @@
                                     <div class="col-md-2">
                                         <div class="mb-3">
                                             <label for="porto-closing-day" class="form-label">Dia do Fechamento</label>
-                                            <input type="number" class="form-control" id="porto-closing-day" min="1" max="31" required>
+                                            <input type="number" class="form-control" id="porto-closing-day" min="1" max="31" value="10" required>
                                         </div>
                                     </div>
                                 </div>
@@ -576,11 +637,23 @@
                             </button>
                         </div>
                         <div class="card-body">
+<div class="bulk-actions-bar" id="bulk-bar-porto">
+    <span><strong id="bulk-count-porto">0</strong> selecionado(s)</span>
+    <button type="button" class="btn btn-sm btn-danger" onclick="bulkDelete('porto')">
+        <i class="fas fa-trash me-1"></i>Excluir selecionados
+    </button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearBulkSelection('porto')">
+        Limpar seleção
+    </button>
+</div>
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
-                                        <tr>
-                                            <th>Data da Compra</th>
+<tr>
+    <th class="select-col">
+        <input type="checkbox" id="select-all-porto" title="Selecionar todos os finalizados" onchange="toggleSelectAll('porto')">
+    </th>
+    <th>Data da Compra</th>
                                             <th>Nome</th>
                                             <th>Valor Parcela (R$)</th>
                                             <th>Parcelas</th>
@@ -616,7 +689,7 @@
                                     <div class="col-md-3">
                                         <div class="mb-3">
                                             <label for="mp-name" class="form-label">Nome do Gasto</label>
-                                            <input type="text" class="form-control" id="mp-name" required>
+                                            <input type="text" class="form-control" id="mp-name" list="mp-names-list" required>
                                         </div>
                                     </div>
                                     <div class="col-md-2">
@@ -635,7 +708,7 @@
                                     <div class="col-md-2">
                                         <div class="mb-3">
                                             <label for="mp-closing-day" class="form-label">Dia do Fechamento</label>
-                                            <input type="number" class="form-control" id="mp-closing-day" min="1" max="31" required>
+                                            <input type="number" class="form-control" id="mp-closing-day" min="1" max="31" value="10" required>
                                         </div>
                                     </div>
                                 </div>
@@ -662,11 +735,23 @@
                             </button>
                         </div>
                         <div class="card-body">
+<div class="bulk-actions-bar" id="bulk-bar-mp">
+    <span><strong id="bulk-count-mp">0</strong> selecionado(s)</span>
+    <button type="button" class="btn btn-sm btn-danger" onclick="bulkDelete('mp')">
+        <i class="fas fa-trash me-1"></i>Excluir selecionados
+    </button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearBulkSelection('mp')">
+        Limpar seleção
+    </button>
+</div>
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
-                                        <tr>
-                                            <th>Data da Compra</th>
+<tr>
+    <th class="select-col">
+        <input type="checkbox" id="select-all-mp" title="Selecionar todos os finalizados" onchange="toggleSelectAll('mp')">
+    </th>
+    <th>Data da Compra</th>
                                             <th>Nome</th>
                                             <th>Valor Parcela (R$)</th>
                                             <th>Parcelas</th>
@@ -914,6 +999,12 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Datalists para autocomplete de nomes de gastos -->
+<datalist id="fixed-names-list"></datalist>
+<datalist id="sicredi-names-list"></datalist>
+<datalist id="porto-names-list"></datalist>
+<datalist id="mp-names-list"></datalist>
 </body>
 </html>
 <script>
@@ -1360,6 +1451,22 @@
         });
     }
 
+function populateNameDatalist(datalistId, expensesArray) {
+    const datalist = document.getElementById(datalistId);
+    if (!datalist) return;
+
+    // Nomes únicos, ignorando ocultos e vazios
+    const names = [...new Set(
+        expensesArray
+            .filter(e => !e.hidden && e.name && e.name.trim())
+            .map(e => e.name.trim())
+    )].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+    datalist.innerHTML = names
+        .map(name => `<option value="${name.replace(/"/g, '&quot;')}"></option>`)
+        .join('');
+}
+
     function addEditDeleteListeners() {
         document.querySelectorAll('.edit-btn').forEach(btn => {
             btn.addEventListener('click', handleEdit);
@@ -1377,6 +1484,89 @@
             });
         });
     }
+
+// ============ EXCLUSÃO EM LOTE DOS FINALIZADOS ============
+
+const bulkSelection = { fixed: new Set(), sicredi: new Set(), porto: new Set(), mp: new Set() };
+
+function updateBulkBar(cardType) {
+    const bar = document.getElementById(`bulk-bar-${cardType}`);
+    const countEl = document.getElementById(`bulk-count-${cardType}`);
+    if (!bar || !countEl) return;
+
+    const size = bulkSelection[cardType].size;
+    countEl.textContent = size;
+    bar.classList.toggle('visible', size > 0);
+}
+
+window.handleBulkCheckboxChange = function(cardType, key, checked) {
+    if (checked) bulkSelection[cardType].add(key);
+    else bulkSelection[cardType].delete(key);
+    updateBulkBar(cardType);
+};
+
+window.toggleSelectAll = function(cardType) {
+    const master = document.getElementById(`select-all-${cardType}`);
+    const checkboxes = document.querySelectorAll(`.bulk-checkbox-${cardType}`);
+    const shouldCheck = master.checked;
+
+    checkboxes.forEach(cb => {
+        if (cb.disabled) return;
+        cb.checked = shouldCheck;
+        const key = cb.dataset.id;
+        if (shouldCheck) bulkSelection[cardType].add(key);
+        else bulkSelection[cardType].delete(key);
+        cb.closest('tr')?.classList.toggle('selected-row', shouldCheck);
+    });
+
+    updateBulkBar(cardType);
+};
+
+window.clearBulkSelection = function(cardType) {
+    bulkSelection[cardType].clear();
+    document.querySelectorAll(`.bulk-checkbox-${cardType}`).forEach(cb => {
+        cb.checked = false;
+        cb.closest('tr')?.classList.remove('selected-row');
+    });
+    const master = document.getElementById(`select-all-${cardType}`);
+    if (master) master.checked = false;
+    updateBulkBar(cardType);
+};
+
+window.bulkDelete = function(cardType) {
+    const keys = Array.from(bulkSelection[cardType]);
+    if (keys.length === 0) return;
+
+    const labels = { fixed: 'gastos fixos', sicredi: 'Sicredi', porto: 'Porto', mp: 'Mercado Pago' };
+    if (!confirm(`Tem certeza que deseja excluir ${keys.length} gasto(s) finalizado(s) de ${labels[cardType]}? Esta ação não pode ser desfeita.`)) {
+        return;
+    }
+
+    const updates = {};
+    keys.forEach(key => {
+        updates[`users/${currentUser.uid}/${cardType}Expenses/${key}`] = null;
+    });
+
+    database.ref().update(updates)
+        .then(() => {
+            bulkSelection[cardType].clear();
+            updateBulkBar(cardType);
+            const master = document.getElementById(`select-all-${cardType}`);
+            if (master) master.checked = false;
+
+            if (cardType === 'fixed') loadFixedExpenses();
+            else if (cardType === 'sicredi') loadSicrediExpenses();
+            else if (cardType === 'porto') loadPortoExpenses();
+            else if (cardType === 'mp') loadMPExpenses();
+
+            updateBillsSummary();
+            loadLoansDetailed();
+        })
+        .catch(err => {
+            console.error('Erro na exclusão em lote:', err);
+            alert('Erro ao excluir. Tente novamente.');
+        });
+};
 
     function handleEdit(e) {
         const id = e.target.closest('button').dataset.id;
@@ -1562,7 +1752,13 @@
 
     function loadFixedExpenses() {
         database.ref(`users/${currentUser.uid}/fixedExpenses`).on('value', (snapshot) => {
-            const expensesList = document.getElementById('fixed-expenses-list');
+    bulkSelection.fixed.clear();
+    updateBulkBar('fixed');
+    const master = document.getElementById('select-all-fixed');
+    if (master) master.checked = false;
+
+    const expensesList = document.getElementById('fixed-expenses-list');
+    // ...
             expensesList.innerHTML = '';
             
             const expenses = [];
@@ -1573,6 +1769,7 @@
             });
             
             expenses.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+populateNameDatalist('fixed-names-list', expenses);
             
             expenses.forEach((expense) => {
                 if (expense.hidden && !showHidden.fixed) return;
@@ -1603,10 +1800,17 @@
                     finishedStatus = '';
                 }
                 
-                row.innerHTML = `
-                    <td>${expense.name || 'Sem nome'}</td>
-                    <td>${formatCurrency(expense.value || 0)}</td>
-                    <td>Dia ${expense.dueDay || '?'}</td>
+                const isFinished = isExpenseFinished(expense, 'fixed');
+row.innerHTML = `
+    <td class="select-col">
+        ${isFinished ? `
+            <input type="checkbox"
+                   class="bulk-checkbox-fixed"
+                   data-id="${expense.key}"
+                   onchange="handleBulkCheckboxChange('fixed', '${expense.key}', this.checked)">
+        ` : ''}
+    </td>
+    <td>${expense.name || 'Sem nome'}</td>
                     <td>${installmentsText || '-'}</td>
                     <td>${typeText}</td>
                     <td>
@@ -1669,7 +1873,12 @@
 
     function loadSicrediExpenses() {
         database.ref(`users/${currentUser.uid}/sicrediExpenses`).on('value', (snapshot) => {
-            const expensesList = document.getElementById('sicredi-expenses-list');
+    bulkSelection.sicredi.clear();
+    updateBulkBar('sicredi');
+    const master = document.getElementById('select-all-sicredi');
+    if (master) master.checked = false;
+
+    const expensesList = document.getElementById('sicredi-expenses-list');
             expensesList.innerHTML = '';
             
             const expenses = [];
@@ -1680,6 +1889,7 @@
             });
             
             expenses.sort((a, b) => new Date(b.date) - new Date(a.date));
+populateNameDatalist('sicredi-names-list', expenses);
             
             expenses.forEach((expense) => {
                 if (expense.hidden && !showHidden.sicredi) return;
@@ -1692,7 +1902,16 @@
                 
                 const finishedStatus = getFinishedStatus(expense, 'sicredi');
                 
-                row.innerHTML = `
+                const isFinished = isExpenseFinished(expense, 'sicredi');
+row.innerHTML = `
+    <td class="select-col">
+        ${isFinished ? `
+            <input type="checkbox"
+                   class="bulk-checkbox-sicredi"
+                   data-id="${expense.key}"
+                   onchange="handleBulkCheckboxChange('sicredi', '${expense.key}', this.checked)">
+        ` : ''}
+    </td>
                     <td>${fixLocalDate(expense.date).toLocaleDateString()}</td>
                     <td>${expense.name}</td>
                     <td>${formatCurrency(expense.value)}</td>
@@ -1758,7 +1977,12 @@
 
     function loadPortoExpenses() {
         database.ref(`users/${currentUser.uid}/portoExpenses`).on('value', (snapshot) => {
-            const expensesList = document.getElementById('porto-expenses-list');
+    bulkSelection.porto.clear();
+    updateBulkBar('porto');
+    const master = document.getElementById('select-all-porto');
+    if (master) master.checked = false;
+
+    const expensesList = document.getElementById('porto-expenses-list');
             expensesList.innerHTML = '';
             
             const expenses = [];
@@ -1769,6 +1993,7 @@
             });
             
             expenses.sort((a, b) => new Date(b.date) - new Date(a.date));
+populateNameDatalist('porto-names-list', expenses);
             
             expenses.forEach((expense) => {
                 if (expense.hidden && !showHidden.porto) return;
@@ -1781,7 +2006,16 @@
                 
                 const finishedStatus = getFinishedStatus(expense, 'porto');
                 
-                row.innerHTML = `
+                const isFinished = isExpenseFinished(expense, 'porto');
+row.innerHTML = `
+    <td class="select-col">
+        ${isFinished ? `
+            <input type="checkbox"
+                   class="bulk-checkbox-porto"
+                   data-id="${expense.key}"
+                   onchange="handleBulkCheckboxChange('porto', '${expense.key}', this.checked)">
+        ` : ''}
+    </td>
                     <td>${fixLocalDate(expense.date).toLocaleDateString()}</td>
                     <td>${expense.name}</td>
                     <td>${formatCurrency(expense.value)}</td>
@@ -1847,7 +2081,12 @@
 
     function loadMPExpenses() {
         database.ref(`users/${currentUser.uid}/mpExpenses`).on('value', (snapshot) => {
-            const expensesList = document.getElementById('mp-expenses-list');
+    bulkSelection.mp.clear();
+    updateBulkBar('mp');
+    const master = document.getElementById('select-all-mp');
+    if (master) master.checked = false;
+
+    const expensesList = document.getElementById('mp-expenses-list');
             expensesList.innerHTML = '';
             
             const expenses = [];
@@ -1858,6 +2097,7 @@
             });
             
             expenses.sort((a, b) => new Date(b.date) - new Date(a.date));
+populateNameDatalist('mp-names-list', expenses);
             
             expenses.forEach((expense) => {
                 if (expense.hidden && !showHidden.mp) return;
@@ -1870,7 +2110,16 @@
                 
                 const finishedStatus = getFinishedStatus(expense, 'mp');
                 
-                row.innerHTML = `
+                const isFinished = isExpenseFinished(expense, 'mp');
+row.innerHTML = `
+    <td class="select-col">
+        ${isFinished ? `
+            <input type="checkbox"
+                   class="bulk-checkbox-mp"
+                   data-id="${expense.key}"
+                   onchange="handleBulkCheckboxChange('mp', '${expense.key}', this.checked)">
+        ` : ''}
+    </td>
                     <td>${fixLocalDate(expense.date).toLocaleDateString()}</td>
                     <td>${expense.name}</td>
                     <td>${formatCurrency(expense.value)}</td>
